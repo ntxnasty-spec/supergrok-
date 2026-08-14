@@ -40,6 +40,8 @@ make clean    # removes object files and the binary
 ```
 These Makefiles compile with `gcc` (linking as C++ via `-lstdc++`) using `-std=c11` and `` `sdl2-config --cflags` ``, and link `-lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer -lSDL2_gfx`. Required system packages (Ubuntu/Debian): `libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev libsdl2-gfx-dev`. The binary must be run from (or with its working directory set to) `release/`, since it loads images/fonts/audio via relative paths from that directory.
 
+`super_rapid_fire/`'s `make` is actually broken: its `src/` holds four independent full-program variants (each with its own `main()`), and the Makefile's `wildcard src/*.cpp` compiles+links all of them together, which fails outright (two of the four don't even compile individually). Use `super_rapid_fire/.claude/skills/run-super-rapid-fire/driver.sh build` instead — it compiles the one variant (`src/srf3.cpp`) that both builds clean and matches the assets present in `release/`. That skill also has a `run`/`all` mode that launches the game under Xvfb and drives it with `xdotool` for verification/screenshots — see its `SKILL.md` for details.
+
 **Loose single-file SDL2 projects** (everything else with a bare `<name>.cpp`): compile manually, e.g.
 ```
 g++ -o <name> <name>.cpp `sdl2-config --cflags --libs` -lSDL2_image -lSDL2_ttf

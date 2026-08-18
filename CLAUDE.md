@@ -48,6 +48,8 @@ g++ -o <name> <name>.cpp `sdl2-config --cflags --libs` -lSDL2_image -lSDL2_ttf
 ```
 Add `-lSDL2_mixer` / `-lSDL2_net` / `-lSDL2_gfx` if the source `#include`s them (check the top of the `.cpp` file and the project's `readme.md`, which often documents the exact compile invocation and required assets). These projects typically expect image/font/audio assets in the working directory at runtime; missing assets will fail at init, not compile.
 
+Some loose single-file projects (e.g. `qix/`) don't actually ship the assets their `readme.md` says to provide — the game compiles fine but exits immediately at runtime without them. `qix/.claude/skills/run-qix/driver.sh build` generates trivial placeholder assets (solid-color marker/spark PNGs, a copied system font) to work around this; see that skill's `SKILL.md` for why and for the `run`/`all` mode that launches under Xvfb and drives the game with `xdotool` for verification/screenshots.
+
 **Python (`June18th_stock/`):**
 ```
 pip install pandas numpy yfinance matplotlib

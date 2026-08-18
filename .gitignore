@@ -1,0 +1,10 @@
+# Compiled build output
+**/release/game
+*.o
+*.exe
+
+# Editor backup / save files
+*.save
+*.save[0-9]
+*.witherrors
+*.working1
